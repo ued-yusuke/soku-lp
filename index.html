@@ -132,6 +132,7 @@ h2{font-weight:500;font-size:clamp(24px,2.9vw,42px);line-height:1.7;letter-spaci
 .btn.ghost:hover{color:#eef0f2}
 .btn.ghost:hover i{background:#eef0f2}.btn.ghost:hover i:after{border-color:#1c1d21}
 .ask{display:block;margin-top:14px;text-align:center;border:0;font-size:12px}
+.ask.dm{margin-top:8px}
 #fm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .45s var(--e),visibility .45s}
 #fm.open{opacity:1;visibility:visible}
 .fbg{position:absolute;inset:0;background:rgba(28,29,33,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -182,6 +183,7 @@ h2{font-weight:500;font-size:clamp(24px,2.9vw,42px);line-height:1.7;letter-spaci
 .fgo.snd i{animation:none}
 .fgo.snd i:after{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(28,29,33,.2);border-top-color:#1c1d21;transform:none;animation:fspin .8s linear infinite}
 @keyframes fspin{to{transform:rotate(360deg)}}
+.fdm{margin:-4px 0 16px;font-size:12px;letter-spacing:.04em}.fdm a{color:#55585f;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .fhint{font-size:11.5px;color:#7b7e86;letter-spacing:.04em;margin-top:10px;transition:opacity .4s var(--e),max-height .4s var(--e);max-height:48px;overflow:hidden}
 .fhint.off{opacity:0;max-height:0;margin-top:0}
 .ferr{min-height:20px;margin-top:10px;font-size:12px;color:#8a3b3b}
@@ -562,6 +564,7 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
     <div class="pill"><b id="ftag">資料請求</b><span id="fsub">PDFをメールでお送りします</span></div>
     <h3 id="ftt">サービス資料のご請求</h3>
     <p class="fd" id="fdesc">料金、進め方、作例をまとめたPDFです。ご入力いただいたメールアドレスにお送りします。</p>
+    <p class="fdm"><a href="https://ig.me/m/soku.design" target="_blank" rel="noopener" data-dm="form">Instagram の DM でもご相談いただけます</a></p>
     <div class="fsum" id="fsum"></div>
     <label>お名前<input name="name" autocomplete="name" required></label>
     <label>メールアドレス<input name="email" type="email" autocomplete="email" required></label>
@@ -669,6 +672,7 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
         <div class="ft"><span>方向決定から入稿まで</span><span id="dy">最短 3 日</span></div>
         <a class="btn onLight" href="#" data-f="order">この内容で申し込む<i></i></a>
         <a class="tl ask" href="#" data-f="talk">先に相談したい</a>
+        <a class="tl ask dm" href="https://ig.me/m/soku.design" target="_blank" rel="noopener" data-dm="price">Instagram の DM で相談</a>
         <p class="fine">金額は税別です。パッケージ・グッズなどは、ご相談のうえお見積もりします。</p>
       </aside>
       <div class="ctw reveal d2"><canvas id="cart"></canvas></div>
@@ -916,7 +920,12 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
  document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){e.preventDefault();open(a.dataset.f)}if(e.target.closest('[data-x]'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  /* 広告などから ?f=doc(または talk)で来たら、そのフォームを開いた状態で見せる。自分で開いた回数と分けるため、計測は form_open_auto */
- {const f=new URLSearchParams(location.search).get('f');if(f==='doc'||f==='talk')setTimeout(()=>open(f,true),900)}
+ {const f=new URLSearchParams(location.search).get('f');if(f==='doc'||f==='talk')setTimeout(()=>open(f,true),900);
+  /* ?f=price(料金表の広告など)で来たら、料金の章まで進めた状態で見せる */
+  if(f==='price')setTimeout(()=>{const e=document.getElementById('est');if(e){scrollTo(0,e.getBoundingClientRect().top+scrollY);try{gtag('event','price_entry')}catch(_){}}},900)}
+ /* 計測: 章ごとに届いた人数(1回のみ)と、DM の入口が押された回数 */
+ {const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]){seen[id]=1;try{gtag('event','section_view',{section:id})}catch(_){}}}),{threshold:.25});['works','svc','est','flow','faq'].forEach(id=>{const e=document.getElementById(id);if(e)io.observe(e)});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-dm]');if(a){try{gtag('event','dm_click',{place:a.dataset.dm})}catch(_){}try{fbq('trackCustom','DMClick',{place:a.dataset.dm})}catch(_){}}},true)}
  async function post(url,fd){const r=await fetch(url,{method:'POST',headers:url===FORM_ENDPOINT?{'Accept':'application/json'}:undefined,body:fd}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.ok===false)throw 0;return j}
  ff.addEventListener('submit',async e=>{e.preventDefault();const err=$('ferr');
   if(!check()){err.textContent='お名前、メールアドレス、同意の欄をご確認ください。';return}
