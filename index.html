@@ -924,8 +924,8 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
   /* ?f=price(料金表の広告など)で来たら、料金の章まで進めた状態で見せる */
   if(f==='price')setTimeout(()=>{const e=document.getElementById('est');if(e){scrollTo(0,e.getBoundingClientRect().top+scrollY);try{gtag('event','price_entry')}catch(_){}}},900)}
  /* 計測: 章ごとに届いた人数(1回のみ)と、DM の入口が押された回数 */
- {const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]){seen[id]=1;try{gtag('event','section_view',{section:id})}catch(_){}}}),{threshold:.25});['works','svc','est','flow','faq'].forEach(id=>{const e=document.getElementById(id);if(e)io.observe(e)});
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-dm]');if(a){try{gtag('event','dm_click',{place:a.dataset.dm})}catch(_){}try{fbq('trackCustom','DMClick',{place:a.dataset.dm})}catch(_){}}},true)}
+ {const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]){seen[id]=1;try{gtag('event','section_view',{section:id});gtag('event','sv_'+id)}catch(_){}}}),{threshold:.25});['works','svc','est','flow','faq'].forEach(id=>{const e=document.getElementById(id);if(e)io.observe(e)});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-dm]');if(a){try{gtag('event','dm_click',{place:a.dataset.dm});gtag('event','dm_click_'+a.dataset.dm)}catch(_){}try{fbq('trackCustom','DMClick',{place:a.dataset.dm})}catch(_){}}},true)}
  async function post(url,fd){const r=await fetch(url,{method:'POST',headers:url===FORM_ENDPOINT?{'Accept':'application/json'}:undefined,body:fd}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.ok===false)throw 0;return j}
  ff.addEventListener('submit',async e=>{e.preventDefault();const err=$('ferr');
   if(!check()){err.textContent='お名前、メールアドレス、同意の欄をご確認ください。';return}
