@@ -213,6 +213,32 @@ h2{font-weight:500;font-size:clamp(24px,2.9vw,42px);line-height:1.7;letter-spaci
 @keyframes fline{0%{stroke-dashoffset:16}60%{stroke-dashoffset:0;opacity:.5}100%{stroke-dashoffset:-16;opacity:0}}
 @keyframes fokc{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes fokp{to{stroke-dashoffset:0}}
+/* フォーム v2(2026-12-02): 畳んだ相談内容・ボタンまわり・スマホは下からのシート */
+.fmsg{margin:0 0 14px}
+.fmsg summary{list-style:none;cursor:pointer;font-size:12px;letter-spacing:.06em;color:#52555d;display:inline-flex;align-items:center;gap:8px;min-height:36px}
+.fmsg summary::-webkit-details-marker{display:none}
+.fmsg summary:before{content:"+";display:grid;place-items:center;width:18px;height:18px;border:1px solid rgba(28,29,33,.35);border-radius:50%;font-size:12px;line-height:1}
+.fmsg[open] summary:before{content:"−"}
+.fmsg textarea{margin-top:4px}
+.fgw .ferr{min-height:0}.fgw .ferr:empty{margin:0}
+#fdesc{white-space:pre-line}
+#fform>.fdm{margin:14px 0 0;text-align:center}
+@media (max-width:600px){
+ #fm{padding:0;place-items:end stretch}
+ .fbox{width:100%;max-height:calc(100svh - 28px);border-radius:14px 14px 0 0;padding:24px 22px 18px;transform:translateY(48px)}
+ .fdone{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ #fform .pill{display:none}
+ .fbox h3{font-size:19px;line-height:1.5;letter-spacing:.04em;padding-right:36px}
+ .fx{right:10px;top:12px}
+ #fform .fd{margin:6px 0 16px;font-size:12.5px;line-height:1.8}
+ .fsum{margin:-4px 0 14px;padding:8px 12px;font-size:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fbox label{margin-bottom:12px}
+ .fbox input:not([type=checkbox]){padding:11px 14px}
+ .flinks{margin-bottom:8px}
+ .fgw{position:sticky;bottom:-18px;z-index:2;background:#eef0f2;margin:6px -22px 0;padding:10px 22px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(28,29,33,.08)}
+ .fgo{margin-top:0}
+ .fhint{text-align:center;margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){.fsent *,#fm.done .fdone *{animation-duration:.01s!important;animation-delay:0s!important}}
 .btn.pulse{box-shadow:0 0 0 0 rgba(238,240,242,.6);animation:pulse 1.4s var(--e)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,240,242,.55)}100%{box-shadow:0 0 0 22px rgba(238,240,242,0)}}
@@ -563,20 +589,23 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
     <button type="button" class="fx" data-x aria-label="閉じる"></button>
     <div class="pill"><b id="ftag">資料請求</b><span id="fsub">PDFをメールでお送りします</span></div>
     <h3 id="ftt">サービス資料のご請求</h3>
-    <p class="fd" id="fdesc">料金、進め方、作例をまとめたPDFです。ご入力いただいたメールアドレスにお送りします。</p>
-    <p class="fdm"><a href="https://ig.me/m/soku.design" target="_blank" rel="noopener" data-dm="form">Instagram の DM でもご相談いただけます</a></p>
+    <p class="fd" id="fdesc">料金と進め方、作例をまとめたPDF(14ページ)を
+メールでお送りします。</p>
     <div class="fsum" id="fsum"></div>
     <label>お名前<input name="name" autocomplete="name" required></label>
     <label>メールアドレス<input name="email" type="email" autocomplete="email" required></label>
-    <label class="fmsg">ご相談内容(任意)<textarea name="message" rows="3"></textarea></label>
+    <details class="fmsg"><summary>ご相談内容を書く(任意)</summary><textarea name="message" rows="3" aria-label="ご相談内容"></textarea></details>
     <label class="fck fagree"><input type="checkbox" name="agree" required><i class="cb"><svg viewBox="0 0 16 16"><path d="M3.4 8.5l3 3 6.2-6.8"/></svg></i><span><span id="fterms" style="display:none">ご利用規約</span><span id="ftand" style="display:none">と</span>プライバシーポリシーに同意します。</span></label>
     <p class="flinks"><a href="terms.html" target="_blank" id="ftermsl" style="display:none">ご利用規約</a><span id="ftandl" style="display:none">・</span><span class="nw"><a href="privacy.html" target="_blank">プライバシーポリシー</a>を読む</span></p>
     <label class="fck" id="fnews"><input type="checkbox" name="optin"><i class="cb"><svg viewBox="0 0 16 16"><path d="M3.4 8.5l3 3 6.2-6.8"/></svg></i><span>Soku からのお知らせメールも受け取る(任意)</span></label>
     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
     <input type="hidden" name="kind"><input type="hidden" name="items">
+    <div class="fgw">
     <button type="submit" class="btn onLight fgo" disabled><span class="fl2"><span id="fbtn">資料を受け取る</span><span class="fsd">送信しています</span></span><i></i></button>
     <p class="fhint" id="fhint">お名前・メール・同意で送信できます</p>
     <p class="ferr" id="ferr"></p>
+    </div>
+    <p class="fdm"><a href="https://ig.me/m/soku.design" target="_blank" rel="noopener" data-dm="form">Instagram の DM でもご相談いただけます</a></p>
   </form>
   <div class="fbox fdone" id="fdone"><button type="button" class="fx" data-x aria-label="閉じる"></button>
     <svg class="fsent" viewBox="0 0 120 84" aria-hidden="true"><path class="l1" d="M4 54h16"/><path class="l2" d="M0 42h12"/><path class="l3" d="M8 66h10"/><g class="env"><rect x="30" y="20" width="62" height="44" rx="4"/><path d="M31 23l30 23 30-23"/></g><g class="ok"><circle cx="92" cy="22" r="13"/><path d="M86 22.5l4.2 4.2 8-8.6"/></g></svg>
@@ -900,9 +929,9 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
  const MAIL_ENDPOINT='https://script.google.com/macros/s/AKfycbwO386N3juGK3n0aUwqWXi8iPIn6DdK8LkmVlDjM1u3DbOS0Hy8sBYYXU0w0JcoSdKj/exec';
  const FORM_ENDPOINT='https://api.web3forms.com/submit', W3F_KEY='96a315e6-fb56-4a28-a502-8173f9052797';  // Web3Forms(公開してよいキー。受信先 info@soku-design.com)
  const fm=document.getElementById('fm'),ff=document.getElementById('fform'),$=id=>document.getElementById(id);
- const T={doc:{tag:'資料請求',sub:'PDFをメールでお送りします',tt:'サービス資料のご請求',d:'料金、進め方、作例をまとめたPDF(14ページ)です。ご入力いただいたメールアドレスにお送りします。',b:'資料を受け取る',msg:false,done:'資料をお送りしました。',dd:'数分たっても届かない場合は、迷惑メールのフォルダをご確認ください。',late:'資料は、1営業日以内にメールでお送りします。'},
-  talk:{tag:'ご相談',sub:'メールでお返事します',tt:'ご相談・お問い合わせ',d:'内容を確認し、1営業日以内にメールでお返事します。打ち合わせが必要な場合は、こちらから日程をご案内します。',b:'送信する',msg:true,done:'お問い合わせを受け付けました。',dd:'1営業日以内に、メールでお返事します。受け付けの控えをお送りしました。',late:'1営業日以内に、メールでお返事します。'},
-  order:{tag:'お申し込み',sub:'この内容で進めます',tt:'お申し込み',d:'お支払いのご案内とヒアリングシートを、メールでお送りします。お支払いの確認後に、ヒアリングから始めます。',b:'申し込む',msg:true,done:'お申し込みを受け付けました。',dd:'お支払いのご案内とヒアリングシートを、1営業日以内にメールでお送りします。受け付けの控えをお送りしました。',late:'お支払いのご案内とヒアリングシートを、1営業日以内にメールでお送りします。'}};
+ const T={doc:{tag:'資料請求',sub:'PDFをメールでお送りします',tt:'サービス資料のご請求',d:'料金と進め方、作例をまとめたPDF(14ページ)を\nメールでお送りします。',b:'資料を受け取る',msg:false,done:'資料をお送りしました。',dd:'数分たっても届かない場合は、迷惑メールのフォルダをご確認ください。',late:'資料は、1営業日以内にメールでお送りします。'},
+  talk:{tag:'ご相談',sub:'メールでお返事します',tt:'ご相談・お問い合わせ',d:'1営業日以内に、メールでお返事します。',b:'送信する',msg:true,done:'お問い合わせを受け付けました。',dd:'1営業日以内に、メールでお返事します。受け付けの控えをお送りしました。',late:'1営業日以内に、メールでお返事します。'},
+  order:{tag:'お申し込み',sub:'この内容で進めます',tt:'お申し込み',d:'お支払いのご案内とヒアリングシートを、メールでお送りします。',b:'申し込む',msg:true,done:'お申し込みを受け付けました。',dd:'お支払いのご案内とヒアリングシートを、1営業日以内にメールでお送りします。受け付けの控えをお送りしました。',late:'お支払いのご案内とヒアリングシートを、1営業日以内にメールでお送りします。'}};
  const btn=ff.querySelector('.fgo'),hint=$('fhint');
  const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
  /* そろったら送信できる: お名前・メールアドレス・同意 */
@@ -915,7 +944,8 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
   const items=(document.getElementById('sel').textContent||'').replace(/^選択中:\s*/,'');ff.items.value=k==='doc'?'':items;
   $('fsum').textContent=(k==='order'&&items)?'選んだ内容: '+items:'';
   $('fterms').style.display=$('ftand').style.display=$('ftermsl').style.display=$('ftandl').style.display=k==='order'?'':'none';$('fnews').classList.toggle('hid',k!=='doc');
-  check();fm.classList.add('open');fm.setAttribute('aria-hidden','false');setTimeout(()=>ff.name.focus(),300)}
+  fm.dataset.begun='';check();fm.classList.add('open');fm.setAttribute('aria-hidden','false');setTimeout(()=>ff.name.focus(),300)}
+ ff.addEventListener('focusin',e=>{if(fm.dataset.begun||!e.target.matches('input:not([type=hidden]),textarea'))return;fm.dataset.begun='1';try{gtag('event','form_begin',{form_kind:ff.kind.value,field:e.target.name})}catch(_){}try{fbq('trackCustom','FormBegin',{form_kind:ff.kind.value})}catch(_){}});
  function close(){fm.classList.remove('open');fm.setAttribute('aria-hidden','true')}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){e.preventDefault();open(a.dataset.f)}if(e.target.closest('[data-x]'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
