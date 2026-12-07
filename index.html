@@ -520,7 +520,8 @@ h2.nw{white-space:nowrap}
   .ptab::-webkit-scrollbar{display:none}
   .ptab button{flex:none}
   .popt{margin-bottom:34px}
-  .pdate input{width:100%;font-size:19px}
+  .pdate input{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left;font-size:19px}
+  .pdate input::-webkit-date-and-time-value{text-align:left}
   .pres{margin-top:28px;padding-top:20px}
   .pres .rw+.rw{margin-top:12px;padding-top:12px}
   .pres .btn{margin-top:20px}
@@ -768,39 +769,6 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
   </div>
 </section>
 
-<section class="pkg cover" id="pkg" data-th="l">
-  <div class="in">
-    <div class="pill reveal"><b>シミュレーション</b><span>Price &amp; schedule</span></div>
-    <h2 class="reveal d1">料金と納期のシミュレーション</h2>
-    <p class="pl reveal d2">制作物とお申し込み日を選ぶと、料金と納品日の目安がわかります。</p>
-    <div class="pbody">
-      <div class="pview">
-        <div class="ptab" role="tablist" id="ptab"></div>
-        <div class="pboard"><div class="pths" id="pths"></div><div class="pstage" id="pstage"></div></div>
-        <p class="pcap" id="pcap2"></p>
-        <div class="psch">
-          <h3>納品までの日程</h3>
-          <ul class="ptl" id="pks"></ul>
-          <p class="fine">お申し込みの翌日にヒアリングを行った場合の目安です。修正の回数やご返信の時期により前後します。印刷費は含みません。</p>
-        </div>
-      </div>
-      <div class="pctl">
-        <p class="pstep"><b>1</b>制作物を選ぶ<small>複数選択できます</small></p>
-        <ul class="popt" id="popt"></ul>
-        <p class="pstep" id="pst2"><b>2</b><label for="pkdate">お申し込み日を選ぶ</label></p>
-        <div class="pdate"><input type="date" id="pkdate"></div>
-        <div class="pres">
-          <div class="rw"><span class="k">合計(税別)</span><b class="big" id="pkt"></b></div>
-          <div class="rw"><span class="k">納品日の目安</span><b class="big" id="pkd"></b></div>
-          <ul class="ptl2" id="pks2"></ul>
-          <a class="btn onLight" href="#" data-f="order" id="pkgo">この内容で申し込む<i></i></a>
-        </div>
-        <p class="fine2">お申し込みの翌日にヒアリングを行った場合の目安です。修正の回数やご返信の時期により前後します。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="est cover" id="est" data-th="l">
   <div>
     <div class="pill reveal"><b>料金</b><span>すべて公開しています</span></div>
@@ -846,6 +814,40 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
         <li><a href="https://tarrows.jp/price/" target="_blank" rel="noopener">tarrows.jp</a></li>
       </ul>
     </details>
+
+  </div>
+</section>
+
+<section class="pkg cover" id="pkg" data-th="l">
+  <div class="in">
+    <div class="pill reveal"><b>シミュレーション</b><span>Price &amp; schedule</span></div>
+    <h2 class="reveal d1">料金と納期のシミュレーション</h2>
+    <p class="pl reveal d2">制作物とお申し込み日を選ぶと、料金と納品日の目安がわかります。</p>
+    <div class="pbody">
+      <div class="pview">
+        <div class="ptab" role="tablist" id="ptab"></div>
+        <div class="pboard"><div class="pths" id="pths"></div><div class="pstage" id="pstage"></div></div>
+        <p class="pcap" id="pcap2"></p>
+        <div class="psch">
+          <h3>納品までの日程</h3>
+          <ul class="ptl" id="pks"></ul>
+          <p class="fine">お申し込みの翌日にヒアリングを行った場合の目安です。修正の回数やご返信の時期により前後します。印刷費は含みません。</p>
+        </div>
+      </div>
+      <div class="pctl">
+        <p class="pstep"><b>1</b>制作物を選ぶ<small>複数選択できます</small></p>
+        <ul class="popt" id="popt"></ul>
+        <p class="pstep" id="pst2"><b>2</b><label for="pkdate">お申し込み日を選ぶ</label></p>
+        <div class="pdate"><input type="date" id="pkdate"></div>
+        <div class="pres">
+          <div class="rw"><span class="k">合計(税別)</span><b class="big" id="pkt"></b></div>
+          <div class="rw"><span class="k">納品日の目安</span><b class="big" id="pkd"></b></div>
+          <ul class="ptl2" id="pks2"></ul>
+          <a class="btn onLight" href="#" data-f="order" id="pkgo">この内容で申し込む<i></i></a>
+        </div>
+        <p class="fine2">お申し込みの翌日にヒアリングを行った場合の目安です。修正の回数やご返信の時期により前後します。</p>
+      </div>
+    </div>
 
     <div class="faq" id="faq">
       <div class="fl">
@@ -896,7 +898,7 @@ body.vdk .hnav .hb:not(.o){background:#eef0f2;color:#1c1d21;border-color:#eef0f2
 <script src="three.min.js"></script>
 <script>
 const ITEMS=[
- {id:'logo',n:'ロゴ',s:'5案から選べます',p:30000,m:70000},
+ {id:'logo',n:'ロゴ',s:'1回5案・最大15案',p:30000,m:70000},
  {id:'card',n:'名刺',s:'両面',p:10000,m:20000},
  {id:'flyer',n:'チラシ',s:'A4・両面',p:30000,m:50000},
  {id:'webd',n:'Webデザイン',s:'',p:50000,m:120000},
@@ -939,8 +941,8 @@ calc();
 (function(){
  const sec=document.getElementById('pkg');if(!sec)return;const $=id=>document.getElementById(id),P='works/';
  /* 品目: 料金表の id。方向が決まってから納品までの最短日数は料金表・よくある質問と同じ(動画は5日、ほかは3日) */
- const K={logo:{n:'ロゴ',s:'5案からご提案',ids:['logo']},card:{n:'名刺',s:'両面',ids:['card']},flyer:{n:'チラシ',s:'A4・両面',ids:['flyer']},
-  web:{n:'Webサイト',s:'デザインと構築',ids:['webd','webb']},video:{n:'プロモーション動画',s:'15〜20秒・撮影なし',ids:['video']}};
+ const K={logo:{n:'ロゴ',s:'1回5案・最大15案',ids:['logo']},card:{n:'名刺',s:'両面',ids:['card']},flyer:{n:'チラシ',s:'A4・両面',ids:['flyer']},
+  web:{n:'Webサイト',s:'デザイン ¥50,000<br>構築 ¥30,000',ids:['webd','webb']},video:{n:'プロモーション動画',s:'15〜20秒・撮影なし',ids:['video']}};
  K.pack={n:'パッケージ',s:'ご相談のうえお見積もり',ids:[],ask:1};
  /* 作例を足すときはここに1つ足す。v=動画、st=静止画(k=どの品目の絵か)、k=右に並べる品目(pack は金額なし・見るだけ) */
  const B={
