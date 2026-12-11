@@ -1103,6 +1103,9 @@ document.getElementById('qs').addEventListener('click',e=>{const b=e.target.clos
   const tx=on?(140+k*20-x):0,ty=on?(24-y):0;if(on)k++;
   h+=`<circle class="dd ${on?'k':'f'}" cx="${x}" cy="${y}" r="3" style="--d:${(i*.03).toFixed(2)}s;--tx:${tx}px;--ty:${ty}px"/>`}
  h+='<text x="140" y="44">5案</text>';m.innerHTML=h})();
+</script>
+<script>
+/* ここから下(フォーム)は、上の 3D や料金計算で何か起きても動くように、別のスクリプトに分けてある */
 /* contact intent: request-for-materials vs consultation */
 document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>{const c=document.getElementById(a.dataset.k==='doc'?'doc':'talk');if(!c)return;c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),1600)}));
 /* forms: request the PDF / ask / order (price already fixed) */
@@ -1143,6 +1146,8 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
  ff.addEventListener('submit',async e=>{e.preventDefault();const err=$('ferr');
   if(!check()){err.textContent='お名前、メールアドレス、同意の欄をご確認ください。';return}
   err.textContent='';btn.classList.add('snd');const t0=performance.now();
+  /* 計測: 送信ボタンが押された時点で1回。返事を待つあいだにページを閉じる人がいても数えられるようにする(完了は generate_lead) */
+  try{gtag('event','form_send',{form_kind:ff.kind.value})}catch(_){}try{fbq('trackCustom','FormSend',{form_kind:ff.kind.value})}catch(_){}
   const k=ff.kind.value,L={doc:'資料請求',talk:'ご相談',order:'お申し込み'}[k]||k,nm=ff.name.value.trim(),em=ff.email.value.trim(),news=k==='doc'&&ff.optin.checked,msg=ff.message.value.trim();
   let sent=false,mailed=false;
   if(MAIL_ENDPOINT&&!ff.botcheck.checked){try{const p=new URLSearchParams({kind:k,name:nm,email:em,items:ff.items.value,message:k==='doc'?'':msg,news:news?'1':'',page:location.href});
@@ -1157,10 +1162,11 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
    const fd=new FormData();fd.append('access_key',W3F_KEY);fd.append('subject','【Soku】'+L+' '+nm+' 様(要手動)');fd.append('from_name','Soku LP');
    fd.append('name',nm);fd.append('email',em);fd.append('message',body.join('\n'));if(ff.botcheck.checked)fd.append('botcheck','on');
    await post(FORM_ENDPOINT,fd);sent=true}catch(_){}}
+  /* 送れたら、表示の切り替えを待たずにすぐ記録する */
+  if(sent){try{gtag('event','generate_lead',{form_kind:k})}catch(_){}try{fbq('track','Lead',{content_name:k})}catch(_){}}
   await new Promise(r=>setTimeout(r,Math.max(0,900-(performance.now()-t0))));
   btn.classList.remove('snd');
   if(!sent){err.textContent='送信できませんでした。時間をおいて、もう一度お試しいただくか、info@soku-design.com へ直接ご連絡ください。';check();return}
-  try{gtag('event','generate_lead',{form_kind:k})}catch(_){}try{fbq('track','Lead',{content_name:k})}catch(_){}
   const t=T[k];$('fdt').textContent=mailed?t.done:(k==='doc'?'ご請求を受け付けました。':t.done);$('fdto').textContent=em+' 宛て';$('fdd').textContent=mailed?t.dd:t.late;
   fm.classList.add('done');ff.reset();check()});
 })();
