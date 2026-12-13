@@ -44,3 +44,19 @@
 !/works/tanne-t1.jpg
 !/works/trns-cm-p.jpg
 !/works/trns-t1.jpg
+# 2026-12-13 新しいページ(斜めの壁・ロゴの章)の素材
+!/works/wall/
+!/works/logo/
+!/works/hq/
+/works/hq/*
+!/works/hq/roume-cm.mp4
+!/works/hq/ohmy-cm.mp4
+!/works/hq/plott-cm.mp4
+!/works/hq/mellop-cm.mp4
+!/works/hq/tanne-cm.mp4
+!/works/hq/trns-cm.mp4
+!/works/hq/roume-cm-p.jpg
+!/works/hq/ohmy-cm-p.jpg
+!/works/hq/plott-cm-p.jpg
+!/works/mellop-cm-p.jpg
+!/works/mellop-t1.jpg
