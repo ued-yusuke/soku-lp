@@ -304,6 +304,21 @@ section[id]{scroll-margin-top:0}
 .src{margin-top:26px;font-size:12px;line-height:1.8;color:#555}
 .src summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
 .src ul{list-style:none;columns:2;margin-top:8px}.src a{text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+/* ── ビジョン・理由 ── */
+.vs{background:var(--w);color:var(--k);padding:64px var(--px) 68px}
+.vs .ld,.why .ld{font-size:14px;line-height:1.9;margin-top:22px;max-width:34em}
+.nums{display:flex;align-items:flex-end;gap:10px;margin-top:28px;border-top:2px solid var(--k);padding-top:18px}
+.nums div{display:grid;gap:6px}
+.nums b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.nums b small{font-family:var(--jp);font-size:14px;font-weight:600;margin-left:3px;letter-spacing:0}
+.nums span{font-size:11.5px;line-height:1.5;white-space:nowrap}
+.nums i{font-style:normal;font-size:20px;line-height:1;padding-bottom:30px}
+.why{background:var(--k);color:var(--w);padding:64px var(--px) 68px}
+.rs{list-style:none;margin-top:26px}
+.rs li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;border-top:1px solid #333;padding:18px 0 20px}
+.rs b{font-size:30px;font-weight:600;line-height:1.3}
+.rs h3{font-size:17px;font-weight:600;line-height:1.5}
+.rs p{font-size:14px;line-height:1.9;margin-top:6px}
 /* ── 流れ ── */
 .flow{background:var(--k);color:var(--w);padding:64px var(--px) 68px}
 .stp{list-style:none;margin-top:26px;display:grid;gap:0}
@@ -335,6 +350,11 @@ section[id]{scroll-margin-top:0}
   .ew{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6vw;align-items:start;margin-top:26px}
   .slip{position:sticky;top:40px;margin-top:30px}.slip .tt b{font-size:76px}
   .rows .nm{font-size:17px}.rows .p{font-size:28px}
+  .vs,.why{padding:120px var(--px)}.vs .ld{font-size:16px}
+  .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6vw;align-items:start}.vs .h{grid-row:1/3}
+  .nums{margin-top:8px;gap:18px}.nums b{font-size:84px}.nums b small{font-size:18px}.nums span{font-size:13px}.nums i{font-size:28px;padding-bottom:44px}
+  .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+  .rs li{display:block;padding:20px 0 0}.rs b{display:block;font-size:44px;margin-bottom:14px}.rs h3{font-size:19px}.rs p{font-size:15px}
   .stp{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
   .stp li{display:block;padding:20px 0 0}.stp b{display:block;font-size:44px;margin-bottom:14px}.stp h3{font-size:19px}.stp p{font-size:15px}
   .fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:6vw}.qs{margin-top:0}.q button{font-size:16px}.q>div>p{font-size:15px}
@@ -411,6 +431,19 @@ section[id]{scroll-margin-top:0}
   <p class="nt">金額は税別です。パッケージや封筒は、ご相談のうえお見積もりします。</p>
 </section>
 
+<section class="vs" id="vision">
+  <h2 class="h">デザイナーに<br>もっと気軽に頼めるように</h2>
+  <div class="nums"><div><b>5<small>案</small></b><span>1回のご提案</span></div><i>×</i><div><b>3<small>回</small></b><span>ご提案の回数</span></div><i>=</i><div><b>15<small>案</small></b><span>最大で見られる案</span></div></div>
+  <p class="ld">料金を公開している小規模なデザイン事務所では、ロゴの相場は7万円ほどです。Soku は、デザイナーが仕上げるロゴを3万円でお受けしています。</p>
+</section>
+<section class="why" id="why">
+  <h2 class="h">安く、速くできる理由</h2>
+  <ul class="rs">
+    <li><b>測</b><div><h3>ヒアリングで方向を決める</h3><p>ヒアリングシートとお打ち合わせで、色・書体・雰囲気の方向を先に決めます。作り直しが少ないため、そのぶん費用を抑えられます。</p></div></li>
+    <li><b>即</b><div><h3>料金はすべて公開</h3><p>必要な制作物を選ぶと、その場で金額が表示されます。お見積もりを待つ必要はありません。</p></div></li>
+    <li><b>速</b><div><h3>案はAI、仕上げはデザイナー</h3><p>案出しにはAIを使い、デザイナーが選んだ案をIllustratorで描き直します。そのぶん、納期を短くできます。</p></div></li>
+  </ul>
+</section>
 <section class="est" id="est">
   <h2 class="h">制作物ごとの料金</h2>
   <p class="ld">制作物を選ぶと、合計金額と一般的な相場が表示されます。デザイン費は表示の金額のみで、印刷費は含みません。</p>
@@ -588,7 +621,7 @@ document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>
   /* ?f=price(料金表の広告など)で来たら、料金の章まで進めた状態で見せる */
   if(f==='price')setTimeout(()=>{const e=document.getElementById('est');if(e){scrollTo(0,e.getBoundingClientRect().top+scrollY);try{gtag('event','price_entry')}catch(_){}}},900)}
  /* 計測: 章ごとに届いた人数(1回のみ)と、DM の入口が押された回数 */
- {const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]){seen[id]=1;try{gtag('event','section_view',{section:id});gtag('event','sv_'+id)}catch(_){}}}),{threshold:.25});['logo','price','option','est','flow','faq','contact'].forEach(id=>{const e=document.getElementById(id);if(e)io.observe(e)});
+ {const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]){seen[id]=1;try{gtag('event','section_view',{section:id});gtag('event','sv_'+id)}catch(_){}}}),{threshold:.25});['logo','price','option','vision','why','est','flow','faq','contact'].forEach(id=>{const e=document.getElementById(id);if(e)io.observe(e)});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-dm]');if(a){try{gtag('event','dm_click',{place:a.dataset.dm});gtag('event','dm_click_'+a.dataset.dm)}catch(_){}try{fbq('trackCustom','DMClick',{place:a.dataset.dm})}catch(_){}}},true)}
  async function post(url,fd){const r=await fetch(url,{method:'POST',headers:url===FORM_ENDPOINT?{'Accept':'application/json'}:undefined,body:fd}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.ok===false)throw 0;return j}
  ff.addEventListener('submit',async e=>{e.preventDefault();const err=$('ferr');
