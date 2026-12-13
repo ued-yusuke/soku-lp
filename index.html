@@ -281,7 +281,7 @@ section[id]{scroll-margin-top:0}
 .rows button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:64px;padding:10px 0;border:0;border-bottom:1px solid #333;background:none;color:inherit;font-family:var(--jp);text-align:left;cursor:pointer}
 .rows .c{width:22px;height:22px;border:1.5px solid var(--w);border-radius:50%;display:grid;place-items:center}
 .rows .c svg{width:12px;height:12px;fill:none;stroke:var(--k);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.rows [aria-pressed=true] .c{background:var(--w)}.rows [aria-pressed=true] .c svg{opacity:1}
+.rows [aria-pressed=true] .c{background:var(--n);border-color:var(--n)}.rows [aria-pressed=true] .c svg{opacity:1}
 .rows .nm{font-size:16px;font-weight:600;line-height:1.5}.rows .nm small{display:block;font-size:11.5px;font-weight:400;color:#aaa}
 .rows .p{font-family:var(--serif);font-size:24px;line-height:1.2;font-variant-numeric:lining-nums;white-space:nowrap}
 .rows .p small{font-family:var(--jp);font-size:11px;margin-left:3px}
@@ -320,6 +320,7 @@ section[id]{scroll-margin-top:0}
 .nums b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;font-variant-numeric:lining-nums;letter-spacing:-.02em}
 .nums b small{font-family:var(--jp);font-size:14px;font-weight:600;margin-left:3px;letter-spacing:0}
 .nums span{font-size:11.5px;line-height:1.5;white-space:nowrap}
+.nums div:last-child b{justify-self:start;padding-bottom:7px;background:linear-gradient(var(--n),var(--n)) 0 100%/100% 4px no-repeat}
 .nums i{font-style:normal;font-size:20px;line-height:1;padding-bottom:30px}
 .bd{display:grid;gap:6px;margin-top:26px;border-top:2px solid var(--k);padding-top:18px}
 .br{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:6px;align-items:center}
@@ -388,13 +389,13 @@ section[id]{scroll-margin-top:0}
 .slip{background:var(--w);color:var(--k);border-top:0;padding:14px 20px 26px}
 /* ── 流れ ── */
 .flow{position:relative;overflow:hidden;background:var(--k);color:var(--w);padding:64px var(--px) 72px}
-.flow .h b{font-family:var(--serif);font-weight:400;font-size:4.2em;line-height:.8;letter-spacing:-.02em;margin:0 .04em;font-variant-numeric:lining-nums}
+.flow .h b{font-family:var(--serif);font-weight:400;font-size:4.2em;line-height:.8;letter-spacing:-.02em;margin:0 .04em;font-variant-numeric:lining-nums;color:var(--n)}
 .stp{position:relative;list-style:none;margin-top:34px;padding-left:28px;display:grid;gap:44px}
 .stp::before,.stp::after{content:"";position:absolute;left:4px;top:8px;bottom:0;width:1px;background:#333}
-.stp::after{background:var(--w);bottom:auto;height:calc((100% - 8px)*var(--p,0))}
+.stp::after{background:var(--n);bottom:auto;height:calc((100% - 8px)*var(--p,0))}
 .stp li{position:relative}
 .stp li::before{content:"";position:absolute;left:-28px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--k);border:1px solid var(--w);z-index:1;transition:background .4s}
-.stp li.in::before{background:var(--w)}
+.stp li.in::before{background:var(--n);border-color:var(--n)}
 .stp .dy{font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:1.6;opacity:.7}
 .stp h3{display:flex;align-items:baseline;gap:12px;font-size:21px;font-weight:600;line-height:1.5;font-feature-settings:"palt";letter-spacing:.03em}
 .stp h3 b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2;font-variant-numeric:lining-nums}
@@ -636,7 +637,7 @@ section[id]{scroll-margin-top:0}
   <div class="cin">
   <h2 class="h">ご相談</h2>
   <p class="ld">内容が固まっていない段階でも、お気軽にご相談ください。1営業日以内にメールでお返事します。</p>
-  <div class="cact"><a class="bt wht" href="#" id="talk" data-f="talk">相談する<i></i></a><a class="lk" href="#" id="doc" data-f="doc">資料請求</a></div>
+  <div class="cact"><a class="bt" href="#" id="talk" data-f="talk">相談する<i></i></a><a class="lk" href="#" id="doc" data-f="doc">資料請求</a></div>
   <div class="sel" id="sel"></div>
   <p class="foot">運営 上田裕介(名古屋)<br><a href="legal.html">特定商取引法に基づく表記</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">ご利用規約</a>© Soku</p>
   </div>
