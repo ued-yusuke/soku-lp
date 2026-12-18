@@ -466,6 +466,9 @@ section[id]{scroll-margin-top:0}
   .cin{margin-top:-60px}.ct .h{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){html:not(.mv) .mr{animation:none}}
+/* ご相談: 蛍光色の面(2026-12-18 試作) */
+.ct{background:var(--n);color:var(--k);padding:72px 0 30px;border-top:0}.ct .foot{color:rgba(0,0,0,.62);border-top-color:rgba(0,0,0,.22)}.cin{margin-top:0}.ct .sel{opacity:.8}
+@media (min-width:900px){.ct{padding:130px 0 40px}.cin{margin-top:0}}
 </style>
 </head>
 <body>
@@ -545,28 +548,6 @@ section[id]{scroll-margin-top:0}
     <p class="ld rv">料金を公開している小規模なデザイン事務所では、ロゴの相場は7万円ほどです。Soku は、デザイナーが仕上げるロゴを3万円でお受けしています。</p>
   </div>
 </section>
-<section class="why" id="why">
-  <h2 class="h">安く、速くできる理由</h2>
-  <ul class="rs">
-    <li><span class="no">01<small>/ 03</small></span>
-      <figure class="fg f1 rv" aria-hidden="true">
-        <p>ヒアリングで決めること</p>
-        <div><span>色</span><span class="cs"><i style="--c:#23221f"></i><i style="--c:#7b5a3c" class="s"></i><i style="--c:#b9a688"></i><i style="--c:#dcd6c9"></i><i style="--c:#4c5a48"></i></span></div>
-        <div><span>書体</span><span class="ty"><i>Aa</i><i class="s">Aa</i><i>Aa</i></span></div>
-        <div><span>雰囲気</span><span class="pl"><i class="s">静か</i><i>にぎやか</i><i>やわらかい</i></span></div>
-      </figure>
-      <div class="ti"><b>測</b><h3>ヒアリングで<br>方向を決める</h3></div><p>ヒアリングシートとお打ち合わせで、色・書体・雰囲気の方向を先に決めます。作り直しが少ないため、そのぶん費用を抑えられます。</p></li>
-    <li><span class="no">02<small>/ 03</small></span>
-      <figure class="fg f2 rv" id="pm" aria-hidden="true">
-        <div class="s"><i></i>ロゴ<b><i class="yn">¥</i>30,000</b></div><div><i></i>名刺<b><i class="yn">¥</i>10,000</b></div><div><i></i>チラシ<b><i class="yn">¥</i>30,000</b></div>
-        <p>合計<b><i class="yn">¥</i><span id="pmt">30,000</span></b></p>
-      </figure>
-      <div class="ti"><b>即</b><h3>料金は<br>すべて公開</h3></div><p>必要な制作物を選ぶと、その場で金額が表示されます。お見積もりを待つ必要はありません。</p></li>
-    <li><span class="no">03<small>/ 03</small></span>
-      <figure class="fg f3 rv" aria-hidden="true" style="--m:url(works/logo/roume-mark.png)"><div><i class="r"></i><span>AIの案</span></div><u></u><div><i></i><span>デザイナーの仕上げ</span></div></figure>
-      <div class="ti"><b>速</b><h3>案はAI、<br>仕上げはデザイナー</h3></div><p>案出しにはAIを使い、デザイナーが選んだ案をIllustratorで描き直します。そのぶん、納期を短くできます。</p></li>
-  </ul>
-</section>
 <section class="est" id="est">
   <h2 class="h">制作物ごとの料金</h2>
   <p class="ld">制作物を選ぶと、合計金額と一般的な相場が表示されます。デザイン費は表示の金額のみで、印刷費は含みません。</p>
@@ -610,7 +591,7 @@ section[id]{scroll-margin-top:0}
 <section class="flow" id="flow">
   <h2 class="h">最短<b>3</b>日で<br>納品します</h2>
   <ol class="stp" id="stp">
-    <li class="rv"><span class="dy">はじめに</span><h3><b>01</b>ヒアリング</h3><p>ヒアリングシートとオンラインのお打ち合わせで、好みと使い道をうかがいます。用意したイメージボードを見ながら、方向を決めます。</p>
+    <li class="rv"><span class="dy">はじめに</span><h3><b>01</b>ヒアリングシート</h3><p>ヒアリングシートにご記入いただき、好みと使い道をうかがいます。シートをもとにイメージボードをお送りし、方向を決めます。必要な場合は、オンラインでお打ち合わせをします。</p>
       <div class="sg a" aria-hidden="true"><img src="works/wall/v-tanne.jpg" alt="" loading="lazy"><img src="works/wall/v-roume.jpg" alt="" loading="lazy"><img src="works/wall/v-plott.jpg" alt="" loading="lazy"><span>イメージボードの例</span></div></li>
     <li class="rv"><span class="dy">DAY 1〜2</span><h3><b>02</b>ご提案</h3><p>決めた方向をもとに、デザイナーが5案をご提案します。お選びいただいた案を、ご意見をもとに整えます。</p>
       <div class="sg b" aria-hidden="true"><i data-n="01"></i><i data-n="02"></i><i class="s"><em style="--m:url(works/logo/roume-mark.png)"></em></i><i data-n="04"></i><i data-n="05"></i><span>5案から1案を選びます</span></div></li>
@@ -633,11 +614,10 @@ section[id]{scroll-margin-top:0}
   </div>
 </section>
 <section class="ct" id="contact">
-  <div class="mq" aria-hidden="true"><div class="mr"><img src="works/wall/r-bag.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/m-cup.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/p-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/n-badge.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-sign.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/o-can.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/t-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-desk.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/n-flyer.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-bag.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/m-cup.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/p-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/n-badge.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-sign.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/o-can.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/t-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-desk.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/n-flyer.jpg" alt="" loading="lazy" decoding="async"></div><div class="mr b"><img src="works/wall/t-web.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-tanne.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-mellop.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-plott.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-roume.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-trns.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-flyer.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-ohmy.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/t-web.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-card.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-tanne.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-mellop.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-plott.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-roume.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-trns.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/r-flyer.jpg" alt="" loading="lazy" decoding="async"><img src="works/wall/v-ohmy.jpg" alt="" loading="lazy" decoding="async"></div></div>
   <div class="cin">
   <h2 class="h">ご相談</h2>
   <p class="ld">内容が固まっていない段階でも、お気軽にご相談ください。1営業日以内にメールでお返事します。</p>
-  <div class="cact"><a class="bt" href="#" id="talk" data-f="talk">相談する<i></i></a><a class="lk" href="#" id="doc" data-f="doc">資料請求</a></div>
+  <div class="cact"><a class="bt blk" href="#" id="talk" data-f="talk">相談する<i></i></a><a class="lk" href="#" id="doc" data-f="doc">資料請求</a></div>
   <div class="sel" id="sel"></div>
   <p class="foot">運営 上田裕介(名古屋)<br><a href="legal.html">特定商取引法に基づく表記</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">ご利用規約</a>© Soku</p>
   </div>
@@ -718,11 +698,6 @@ const MONTHLY=[{id:'opw',n:'Web運用',s:'更新・修正・保守',p:3000,t:'#'
  document.documentElement.classList.add('js');
  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.25});
  document.querySelectorAll('.rv,#bd').forEach(x=>rio.observe(x));
- /* 理由「即」の見本: 選ぶと合計が変わる */
- const pm=$('pm'),pr=[...pm.querySelectorAll('div')],pt=$('pmt'),PS=[30000,40000,70000,70000];let ps=0,pin=false,pv=30000;
- new IntersectionObserver(es=>es.forEach(e=>pin=e.isIntersecting),{threshold:.4}).observe(pm);
- setInterval(()=>{if(!pin||document.hidden)return;ps=(ps+1)%4;pr.forEach((d,i)=>d.classList.toggle('s',i<=Math.min(ps,2)));
-  const fr=pv,to=PS[ps];pv=to;if(fr===to)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);pt.textContent=(k<1?Math.round((fr+(to-fr)*e)/1000)*1000:to).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)})(t0)},1500);
  /* 流れ: 線がスクロールに合わせて伸びる */
  const stp=$('stp');let tk=false;const up=()=>{tk=false;const r=stp.getBoundingClientRect();stp.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height)).toFixed(3))};
  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up();
